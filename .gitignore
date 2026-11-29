@@ -1,0 +1,6 @@
+# Strumenti di anteprima locale (non fanno parte del sito)
+.claude/
+_sheet.html
+.vercel
+Thumbs.db
+.DS_Store
