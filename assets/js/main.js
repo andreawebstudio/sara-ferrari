@@ -148,22 +148,6 @@
     }
   }
 
-  /* --- Approccio: ogni voce si "mette a fuoco" quando raggiunge il centro dello schermo --- */
-  var apItems = document.querySelectorAll('.ap__item');
-  if (reduce || !('IntersectionObserver' in window)) {
-    apItems.forEach(function (el) { el.classList.add('is-lit'); });
-  } else {
-    var apIo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-lit');
-          apIo.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -40% 0px', threshold: 0.6 });
-    apItems.forEach(function (el) { apIo.observe(el); });
-  }
-
   /* --- Anno dinamico nel copyright --- */
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();

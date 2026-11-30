@@ -400,102 +400,115 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 @media (max-width: 1024px) { .grid--3 { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
 @media (max-width: 860px) { .grid--2 { grid-template-columns: 1fr; max-width: 640px; margin-inline: auto; } }
 /* ==========================================================================
-   5. APPROCCIO — fotografia editoriale + indice tipografico che si "mette a fuoco"
+   5. APPROCCIO — "asse ottico": lente fotografica rotonda e quattro principi allineati
    ========================================================================== */
-.ap {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: clamp(2.5rem, 1rem + 5vw, 6rem);
-  align-items: start;
-  max-width: 1160px;
+.axis { --axis-gap: clamp(1.5rem, .8rem + 2vw, 3rem); max-width: 1160px; margin: 0 auto; text-align: center; }
+.js .axis.reveal { opacity: 1; transform: none; }
+
+/* Lente: foto rotonda piccola con aloni concentrici */
+.axis__lens {
+  position: relative;
+  width: clamp(170px, 12vw + 80px, 220px);
+  aspect-ratio: 1;
   margin: 0 auto;
 }
-.ap__media { position: sticky; top: calc(var(--header-h) + 2.5rem); }
-.ap__frame {
-  position: relative;
-  aspect-ratio: 9 / 11;
-  border-radius: 220px 220px 18px 18px;   /* arco, come una lente */
-  overflow: hidden;
-  background: var(--mist);
-  box-shadow: 0 30px 60px -30px rgba(33, 80, 100, .35);
-}
-.ap__frame img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.8); transform: scale(1.06); transition: transform 1200ms var(--ease); }
-.js .ap__media.is-visible .ap__frame img { transform: scale(1); }
-.ap__frame::after {
-  /* velo petrolio molto leggero per uniformare la foto alla palette */
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(33, 80, 100, 0) 55%, rgba(33, 80, 100, .35));
-}
-.ap__lens {
-  position: absolute; left: 50%; top: 50%; z-index: 1;
-  width: 64%; aspect-ratio: 1;
+.axis__lens img {
+  position: relative; z-index: 1;
+  width: 100%; height: 100%;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .7);
-  transform: translate(-50%, -50%);
-  pointer-events: none;
+  object-fit: cover;
+  filter: saturate(.8);
+  box-shadow: 0 24px 48px -24px rgba(33, 80, 100, .45);
 }
-.ap__lens::before {
-  content: ""; position: absolute; inset: -11%;
-  border-radius: 50%;
-  border: 1px dashed rgba(255, 255, 255, .45);
-}
-.ap__caption {
-  display: flex; align-items: center; gap: .85rem;
-  margin-top: 1.4rem;
-  font-size: .6875rem; font-weight: 600;
-  letter-spacing: .2em; text-transform: uppercase;
-  color: var(--petrol);
-}
-.ap__caption-line { width: 36px; height: 1px; background: var(--petrol); flex: none; }
+.axis__halo, .axis__halo::before, .axis__halo::after { position: absolute; border-radius: 50%; pointer-events: none; }
+.axis__halo { inset: -14px; border: 1px solid var(--mist); }
+.axis__halo::before { content: ""; inset: -18px; border: 1px dashed rgba(33, 80, 100, .35); }
+.axis__halo::after { content: ""; inset: -1px; border: 1.5px solid transparent; border-top-color: var(--aqua); border-right-color: var(--aqua); transform: rotate(-20deg); }
 
-.ap__list { border-top: 1px solid var(--mist); }
-.ap__item {
-  position: relative;
-  padding: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem) 0 clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem) clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
-  border-bottom: 1px solid var(--mist);
-}
-.ap__item::before {
-  /* indicatore verticale che si riempie quando la voce è a fuoco */
-  content: ""; position: absolute; left: 0; top: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem); bottom: clamp(1.75rem, 1.3rem + 1.5vw, 2.75rem);
-  width: 2px; background: var(--petrol);
-  transform: scaleY(0); transform-origin: top;
-  transition: transform 700ms var(--ease);
-}
-.ap__word {
+/* Stelo verticale dalla lente alla linea orizzontale */
+.axis__stem {
   display: block;
-  font-family: var(--ff-head);
-  font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.75rem);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -.035em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--petrol);
-  opacity: .45;
-  margin-bottom: 1.1rem;
-  background: linear-gradient(90deg, var(--petrol) 0 50%, transparent 50% 100%);
-  background-size: 200% 100%;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  transition: background-position 900ms var(--ease), opacity 600ms var(--ease);
+  width: 1px; height: clamp(2.5rem, 2rem + 2vw, 4rem);
+  margin: 32px auto 0;
+  background: linear-gradient(var(--mist), var(--petrol));
+  transform-origin: top;
 }
-.ap__title {
-  font-family: var(--ff-head);
-  font-size: clamp(1.125rem, 1.05rem + .35vw, 1.375rem);
-  font-weight: 600; line-height: 1.3; letter-spacing: -.01em;
-  margin-bottom: .55rem;
+
+/* Linea orizzontale con i quattro principi */
+.axis__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--axis-gap);
+  padding-top: 2.25rem;
 }
-.ap__item p { font-size: .9375rem; color: var(--petrol-90); max-width: 560px; }
+.axis__list::before {
+  content: ""; position: absolute; top: 0;
+  left: 12.5%; right: 12.5%;
+  height: 1px; background: var(--petrol);
+  transform-origin: center;
+}
+.axis__item { position: relative; }
+.axis__dot {
+  position: absolute; top: -2.25rem; left: 50%;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--ice);
+  border: 1.5px solid var(--petrol);
+  transform: translate(-50%, -50%);
+}
+.axis__dot::after {
+  content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--petrol);
+  transform: scale(0); transition: transform 500ms var(--ease);
+}
+.axis__key {
+  font-size: .6875rem; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--petrol);
+  margin-bottom: .7rem;
+  display: inline-flex; align-items: center; gap: .55rem;
+}
+.axis__key::before { content: ""; width: 14px; height: 1px; background: var(--aqua); }
+.axis__title {
+  font-family: var(--ff-head);
+  font-size: clamp(1rem, .96rem + .2vw, 1.125rem);
+  font-weight: 600; line-height: 1.35; letter-spacing: -.005em;
+  color: var(--petrol);
+  margin-bottom: .6rem;
+  text-wrap: balance;
+}
+.axis__text { font-size: .875rem; line-height: 1.7; color: var(--petrol-90); max-width: 270px; margin-inline: auto; }
 
-/* Voce "a fuoco" (attivata dallo scroll; senza JS tutte a fuoco) */
-.ap__item.is-lit::before, .no-js .ap__item::before { transform: scaleY(1); }
-.ap__item.is-lit .ap__word, .no-js .ap__word { background-position: 0 0; opacity: 1; }
+/* Ingresso: la lente appare, lo stelo scende, la linea si apre dal centro, i punti si accendono in sequenza */
+.js .axis .axis__lens { opacity: 0; transform: scale(.94); transition: opacity 700ms var(--ease), transform 900ms var(--ease); }
+.js .axis .axis__stem { transform: scaleY(0); transition: transform 600ms var(--ease) 300ms; }
+.js .axis .axis__list::before { transform: scaleX(0); transition: transform 900ms var(--ease) 700ms; }
+.js .axis .axis__item { opacity: 0; transform: translateY(10px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+.js .axis.is-visible .axis__lens { opacity: 1; transform: none; }
+.js .axis.is-visible .axis__stem { transform: scaleY(1); }
+.js .axis.is-visible .axis__list::before { transform: scaleX(1); }
+.js .axis.is-visible .axis__item { opacity: 1; transform: none; }
+.js .axis.is-visible .axis__item:nth-child(1) { transition-delay: 1000ms; }
+.js .axis.is-visible .axis__item:nth-child(2) { transition-delay: 1120ms; }
+.js .axis.is-visible .axis__item:nth-child(3) { transition-delay: 1240ms; }
+.js .axis.is-visible .axis__item:nth-child(4) { transition-delay: 1360ms; }
+.axis.is-visible .axis__dot::after, .no-js .axis__dot::after { transform: scale(1); }
+.js .axis.is-visible .axis__item:nth-child(1) .axis__dot::after { transition-delay: 1100ms; }
+.js .axis.is-visible .axis__item:nth-child(2) .axis__dot::after { transition-delay: 1220ms; }
+.js .axis.is-visible .axis__item:nth-child(3) .axis__dot::after { transition-delay: 1340ms; }
+.js .axis.is-visible .axis__item:nth-child(4) .axis__dot::after { transition-delay: 1460ms; }
 
-@media (max-width: 900px) {
-  .ap { grid-template-columns: 1fr; gap: 2.5rem; max-width: 600px; }
-  .ap__media { position: relative; top: auto; }
-  .ap__frame { aspect-ratio: 4 / 3; border-radius: 160px 160px 16px 16px; }
-  .ap__lens { width: 46%; }
+/* Tablet e mobile: la linea diventa verticale */
+@media (max-width: 999px) {
+  .axis { max-width: 560px; }
+  .axis__stem { display: none; }
+  .axis__list { grid-template-columns: 1fr; gap: 0; padding-top: 0; margin-top: 3.25rem; text-align: left; }
+  .axis__list::before { top: 0; bottom: 0; left: 5px; right: auto; width: 1px; height: auto; transform-origin: top; }
+  .js .axis .axis__list::before { transform: scaleY(0); }
+  .js .axis.is-visible .axis__list::before { transform: scaleY(1); }
+  .axis__item { padding: 0 0 2rem 2.25rem; }
+  .axis__item:last-child { padding-bottom: 0; }
+  .axis__dot { top: .55rem; left: 5.5px; }
+  .axis__text { max-width: none; margin-inline: 0; }
 }
 
 /* ==========================================================================
@@ -847,7 +860,6 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
    ========================================================================== */
 .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity 400ms var(--ease), transform 400ms var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
-.js .ap__media.reveal { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 1ms !important; animation-duration: 1ms !important; transition-delay: 0ms !important; }
